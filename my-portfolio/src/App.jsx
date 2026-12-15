@@ -160,18 +160,18 @@ function NavBar({ active }) {
       {/* Mobile Top Navbar */}
       {/* <nav
         className={`lg:hidden fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled ? "bg-zinc-950/90 backdrop-blur-md border-b border-zinc-800" : ""
+          scrolled ? "bg-page/90 backdrop-blur-md border-b border-sage" : ""
         }`}
       >
         <div className="px-6 py-4 flex items-center justify-between">
-          <span className="font-mono text-amber-400 font-bold tracking-widest text-sm uppercase">
+          <span className="font-mono text-forest font-bold tracking-widest text-sm uppercase">
             {DATA.name.split(" ")[0]}
           </span>
         </div>
       </nav> */}
 
       {/* Desktop Right Pane Navbar */}
-      <nav className="hidden lg:flex fixed right-[max(0px,calc((100vw-90rem)/2))] top-0 bottom-0 w-48 z-50 flex-col justify-center p-6 bg-zinc-950/80 backdrop-blur-sm ">
+      <nav className="hidden lg:flex fixed right-[max(0px,calc((100vw-90rem)/2))] top-0 bottom-0 w-48 z-50 flex-col justify-center p-6 bg-page/80 backdrop-blur-sm ">
         <ul className="flex flex-col gap-12">
           {links.map((l) => (
             <li key={l}>
@@ -180,8 +180,8 @@ function NavBar({ active }) {
                 onClick={(e) => handleClick(e, l)}
                 className={`flex items-center gap-4 transition-all group ${
                   active === l
-                    ? "text-amber-400"
-                    : "text-zinc-500 hover:text-zinc-300"
+                    ? "text-forest"
+                    : "text-ink-soft hover:text-ink-deep"
                 }`}
               >
                 <div className={`h-px transition-all bg-current ${active === l ? "w-8" : "w-4 group-hover:w-8"}`} />
@@ -197,7 +197,7 @@ function NavBar({ active }) {
 
 function Tag({ label }) {
   return (
-    <span className="px-2 py-0.5 rounded font-mono text-xs bg-zinc-800 text-amber-300 border border-zinc-700">
+    <span className="px-2 py-0.5 rounded font-mono text-xs bg-mint/60 text-forest border border-sage">
       {label}
     </span>
   );
@@ -208,11 +208,11 @@ function Section({ id, label, children }) {
     <section id={id} className="py-24 scroll-mt-20">
       <div className="max-w-5xl mx-auto px-6">
         <div className="flex items-center gap-4 mb-12">
-          <span className="font-mono text-amber-400 text-sm">##</span>
-          <h2 className="font-mono text-2xl font-bold text-white uppercase tracking-widest">
+          <span className="font-mono text-olive text-sm font-bold">##</span>
+          <h2 className="font-mono text-2xl font-bold text-ink-deep uppercase tracking-widest">
             {label}
           </h2>
-          <div className="flex-1 h-px bg-zinc-800" />
+          <div className="flex-1 h-px bg-sage" />
         </div>
         {children}
       </div>
@@ -226,30 +226,30 @@ function Hero() {
   return (
     <section
       id="about"
-      className="relative min-h-screen flex flex-col justify-center px-6 scroll-mt-20"
+      className="relative isolate min-h-screen flex flex-col justify-center px-6 scroll-mt-20"
     >
       <div className="max-w-5xl mx-auto w-full pt-24">
         {/* Decorative grid */}
-        <div className="absolute inset-0 -z-10 opacity-[0.03]"
+        <div className="absolute inset-0 -z-10 opacity-[0.14]"
           style={{
             backgroundImage:
-              "linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)",
+              "linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #345C32 1px, transparent 1px)",
             backgroundSize: "60px 60px",
             maskImage: "radial-gradient(ellipse 60% 60% at 40% 50%, #000 30%, transparent 100%)",
             WebkitMaskImage: "radial-gradient(ellipse 60% 60% at 40% 50%, #000 30%, transparent 100%)",
           }}
         />
 
-        <p className="font-mono text-amber-400 text-md mb-4 tracking-widest">
+        <p className="font-mono text-forest text-md mb-4 tracking-widest">
           Hi, my name is
         </p>
-        <h1 className="text-6xl md:text-8xl font-black text-white leading-none tracking-tight mb-4">
+        <h1 className="text-6xl md:text-8xl font-black text-ink-deep leading-none tracking-tight mb-4">
           {DATA.name}
         </h1>
-        <h2 className="text-3xl md:text-5xl font-black text-zinc-500 leading-none mb-8">
+        <h2 className="text-3xl md:text-5xl font-black text-ink-soft leading-none mb-8">
           {DATA.title}
         </h2>
-        <p className="text-zinc-400 max-w-xl leading-relaxed mb-12 text-lg">
+        <p className="text-ink-soft max-w-xl leading-relaxed mb-12 text-lg">
           {DATA.about}
         </p>
 
@@ -259,7 +259,7 @@ function Hero() {
             href={DATA.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 px-5 py-3 bg-amber-400 text-zinc-950 font-bold text-sm rounded hover:bg-amber-300 transition-colors"
+            className="flex items-center gap-2 px-5 py-3 bg-forest text-page font-bold text-sm rounded hover:bg-ink-deep transition-colors"
           >
             <IconLinkedIn /> LinkedIn
           </a>
@@ -267,7 +267,7 @@ function Hero() {
             href={DATA.resume.en}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 px-5 py-3 border border-zinc-600 text-zinc-300 font-mono text-sm rounded hover:border-amber-400 hover:text-amber-400 transition-colors"
+            className="flex items-center gap-2 px-5 py-3 border border-forest/50 text-forest font-mono text-sm rounded hover:border-forest hover:bg-mint/50 transition-colors"
           >
             <IconDocument /> Resume (EN)
           </a>
@@ -275,7 +275,7 @@ function Hero() {
             href={DATA.resume.fr}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 px-5 py-3 border border-zinc-600 text-zinc-300 font-mono text-sm rounded hover:border-amber-400 hover:text-amber-400 transition-colors"
+            className="flex items-center gap-2 px-5 py-3 border border-forest/50 text-forest font-mono text-sm rounded hover:border-forest hover:bg-mint/50 transition-colors"
           >
             <IconDocument /> CV (FR)
           </a>
@@ -289,11 +289,11 @@ function Hero() {
 
 function CompanyLogo({ company, logo }) {
   return (
-    <div className="shrink-0 w-16 h-16 rounded-lg bg-white flex items-center justify-center overflow-hidden p-1.5 transition-transform duration-300 origin-top-left group-hover:scale-[1.125]">
+    <div className="shrink-0 w-16 h-16 rounded-lg bg-white border border-sage flex items-center justify-center overflow-hidden p-1.5 transition-transform duration-300 origin-top-left group-hover:scale-[1.125]">
       {logo ? (
         <img src={logo} alt={`${company} logo`} className="max-w-full max-h-full object-contain" />
       ) : (
-        <span className="font-mono font-bold text-zinc-900 text-sm">
+        <span className="font-mono font-bold text-ink-deep text-sm">
           {company.slice(0, 2).toUpperCase()}
         </span>
       )}
@@ -308,27 +308,27 @@ function Experience() {
         {DATA.experience.map((job, i) => (
           <div
             key={i}
-            className="relative pl-6 border-l-2 border-zinc-800 hover:border-amber-400 transition-colors group"
+            className="relative pl-6 border-l-2 border-sage hover:border-olive transition-colors group"
           >
-            <div className="absolute -left-[5px] top-1 w-2 h-2 rounded-full bg-zinc-700 group-hover:bg-amber-400 transition-colors" />
+            <div className="absolute -left-[5px] top-1 w-2 h-2 rounded-full bg-sage group-hover:bg-olive transition-colors" />
             <div className="flex items-start gap-4 mb-3">
               <CompanyLogo company={job.company} logo={job.logo} />
               <div className="flex-1 min-w-0">
                 <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1">
-                  <h3 className="text-white font-bold text-xl">{job.role}</h3>
-                  <span className="font-mono text-xs text-zinc-500">{job.period}</span>
+                  <h3 className="text-ink-deep font-bold text-xl">{job.role}</h3>
+                  <span className="font-mono text-xs text-ink-soft">{job.period}</span>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-amber-400 font-mono text-sm font-bold">{job.company}</span>
-                  <span className="text-zinc-600 text-xs">·</span>
-                  <span className="text-zinc-500 text-sm">{job.location}</span>
+                  <span className="text-forest font-mono text-sm font-bold">{job.company}</span>
+                  <span className="text-ink-muted text-xs">·</span>
+                  <span className="text-ink-soft text-sm">{job.location}</span>
                 </div>
               </div>
             </div>
             <ul className="space-y-1 mb-4">
               {job.bullets.map((b, j) => (
-                <li key={j} className="text-zinc-400 text-sm flex gap-2">
-                  <span className="text-amber-400 mt-0.5">▸</span> {b}
+                <li key={j} className="text-ink-soft text-sm flex gap-2">
+                  <span className="text-olive mt-0.5">▸</span> {b}
                 </li>
               ))}
             </ul>
@@ -353,26 +353,26 @@ function Projects() {
         {DATA.projects.map((p, i) => (
           <div
             key={i}
-            className="flex flex-col p-6 bg-zinc-900 border border-zinc-800 rounded-lg hover:border-amber-400/50 transition-colors group"
+            className="flex flex-col p-6 bg-mint/30 border border-sage rounded-lg hover:border-olive transition-colors group"
           >
             <div className="flex items-start justify-between mb-3">
-              <h3 className="text-white font-bold text-lg group-hover:text-amber-400 transition-colors">
+              <h3 className="text-ink-deep font-bold text-lg group-hover:text-forest transition-colors">
                 {p.title}
               </h3>
-              <div className="flex gap-3 text-zinc-500">
+              <div className="flex gap-3 text-ink-soft">
                 {p.github && (
-                  <a href={p.github} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
+                  <a href={p.github} target="_blank" rel="noopener noreferrer" className="hover:text-ink-deep transition-colors">
                     <IconGitHub />
                   </a>
                 )}
                 {p.live && (
-                  <a href={p.live} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
+                  <a href={p.live} target="_blank" rel="noopener noreferrer" className="hover:text-ink-deep transition-colors">
                     <IconExternal />
                   </a>
                 )}
               </div>
             </div>
-            <p className="text-zinc-400 text-sm leading-relaxed flex-1 mb-4">
+            <p className="text-ink-soft text-sm leading-relaxed flex-1 mb-4">
               {p.description}
             </p>
             <div className="flex flex-wrap gap-2">
@@ -396,16 +396,16 @@ function Education() {
         {DATA.education.map((e, i) => (
           <div
             key={i}
-            className="flex flex-col md:flex-row md:items-center justify-between p-6 bg-zinc-900 border border-zinc-800 rounded-lg hover:border-amber-400/40 transition-colors"
+            className="flex flex-col md:flex-row md:items-center justify-between p-6 bg-mint/30 border border-sage rounded-lg hover:border-olive transition-colors"
           >
             <div>
-              <h3 className="text-white font-bold text-xl mb-1">{e.school}</h3>
-              <p className="text-amber-400 font-mono text-sm">{e.degree}</p>
-              {e.notes && <p className="text-zinc-500 text-sm mt-1">{e.notes}</p>}
+              <h3 className="text-ink-deep font-bold text-xl mb-1">{e.school}</h3>
+              <p className="text-forest font-mono text-sm">{e.degree}</p>
+              {e.notes && <p className="text-ink-soft text-sm mt-1">{e.notes}</p>}
             </div>
             <div className="mt-4 md:mt-0 md:text-right">
-              <p className="font-mono text-xs text-zinc-400">{e.period}</p>
-              <p className="font-mono text-xs text-zinc-600">{e.location}</p>
+              <p className="font-mono text-xs text-ink-soft">{e.period}</p>
+              <p className="font-mono text-xs text-ink-muted">{e.location}</p>
             </div>
           </div>
         ))}
@@ -420,7 +420,7 @@ function Contact() {
   return (
     <Section id="contact" label="Contact">
       <div className="text-center py-10">
-        <p className="text-zinc-400 max-w-md mx-auto mb-8 leading-relaxed">
+        <p className="text-ink-soft max-w-md mx-auto mb-8 leading-relaxed">
           I'm currently open to new opportunities. Whether you have a question or just want to say hi — my inbox is open!
         </p>
         <div className="flex flex-wrap justify-center gap-4">
@@ -428,15 +428,15 @@ function Contact() {
             href={DATA.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 px-8 py-4 border border-zinc-600 text-zinc-300 rounded hover:border-amber-400 hover:text-amber-400 transition-colors"
+            className="flex items-center gap-2 px-8 py-4 border border-forest/50 text-forest rounded hover:border-forest hover:bg-mint/50 transition-colors"
           >
             <IconLinkedIn /> Connect on LinkedIn
           </a>
         </div>
-        <div className="mt-12 flex justify-center gap-6 text-zinc-600 text-sm font-mono">
-          <a href={DATA.resume.en} className="hover:text-zinc-300 transition-colors">Resume (EN)</a>
+        <div className="mt-12 flex justify-center gap-6 text-ink-muted text-sm font-mono">
+          <a href={DATA.resume.en} className="hover:text-ink-deep transition-colors">Resume (EN)</a>
           <span>·</span>
-          <a href={DATA.resume.fr} className="hover:text-zinc-300 transition-colors">CV (FR)</a>
+          <a href={DATA.resume.fr} className="hover:text-ink-deep transition-colors">CV (FR)</a>
         </div>
       </div>
     </Section>
@@ -447,8 +447,8 @@ function Contact() {
 
 function Footer() {
   return (
-    <footer className="border-t border-zinc-900 py-8 text-center">
-      <p className="font-mono text-xs text-zinc-600">
+    <footer className="border-t border-sage py-8 text-center">
+      <p className="font-mono text-xs text-ink-muted">
         {DATA.name} © {new Date().getFullYear()}
       </p>
     </footer>
@@ -475,7 +475,7 @@ export default function App() {
   }, []);
 
   return (
-    <div className="bg-zinc-950 text-white min-h-screen selection:bg-amber-400 selection:text-zinc-950 md:pl-24 lg:pr-48 max-w-[90rem] mx-auto">
+    <div className="bg-page text-ink-deep min-h-screen selection:bg-mint selection:text-ink-deep md:pl-24 lg:pr-48 max-w-[90rem] mx-auto">
       <NavBar active={activeSection} />
       <Hero />
       <Experience />
