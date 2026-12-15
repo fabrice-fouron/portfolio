@@ -289,7 +289,7 @@ function Hero() {
 
 function CompanyLogo({ company, logo }) {
   return (
-    <div className="shrink-0 w-12 h-12 rounded-lg bg-white flex items-center justify-center overflow-hidden p-1.5">
+    <div className="shrink-0 w-16 h-16 rounded-lg bg-white flex items-center justify-center overflow-hidden p-1.5 transition-transform duration-300 origin-top-left group-hover:scale-[1.125]">
       {logo ? (
         <img src={logo} alt={`${company} logo`} className="max-w-full max-h-full object-contain" />
       ) : (
