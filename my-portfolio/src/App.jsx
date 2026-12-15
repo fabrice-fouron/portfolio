@@ -171,21 +171,21 @@ function NavBar({ active }) {
       </nav> */}
 
       {/* Desktop Right Pane Navbar */}
-      <nav className="hidden lg:flex fixed right-[max(0px,calc((100vw-90rem)/2))] top-0 bottom-0 w-48 z-50 flex-col justify-center p-6 bg-page/80 backdrop-blur-sm ">
+      <nav className="hidden lg:flex fixed right-[max(0px,calc((100vw-90rem)/2))] top-0 bottom-0 w-48 z-50 flex-col justify-center p-4 bg-page/80 backdrop-blur-sm ">
         <ul className="flex flex-col gap-12">
           {links.map((l) => (
             <li key={l}>
               <a
                 href={`#${l}`}
                 onClick={(e) => handleClick(e, l)}
-                className={`flex items-center gap-4 transition-all group ${
+                className={`flex items-center gap-3 transition-all group ${
                   active === l
                     ? "text-forest"
                     : "text-ink-soft hover:text-ink-deep"
                 }`}
               >
-                <div className={`h-px transition-all bg-current ${active === l ? "w-8" : "w-4 group-hover:w-8"}`} />
-                <span className="font-mono text-lg uppercase tracking-widest">{l}</span>
+                <div className={`h-px shrink-0 transition-all bg-current ${active === l ? "w-8" : "w-4 group-hover:w-8"}`} />
+                <span className="font-mono text-sm uppercase tracking-[0.15em]">{l}</span>
               </a>
             </li>
           ))}
