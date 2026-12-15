@@ -30,6 +30,7 @@ const DATA = {
   experience: [
     {
       company: "HOPES",
+      logo: "/assets/HOPES_Logo.png",
       role: "Software Developer",
       period: "September 2024 - Now",
       location: "Remote",
@@ -41,6 +42,7 @@ const DATA = {
     },
     {
       company: "Sevita Health",
+      logo: "/assets/Sevita-logo.png.webp",
       role: "Application Programming Analyst Intern",
       period: "January 2025 - May 2025",
       location: "Boston, Massachusetts (USA)",
@@ -55,6 +57,7 @@ const DATA = {
     },
     {
       company: "Piantedosi Baking Company",
+      logo: "/assets/Piantedosi-Logo.png.webp",
       role: "Information Technology Intern",
       period: "May 2024 - December 2024",
       location: "Malden, Massachusetts (USA)",
@@ -67,6 +70,7 @@ const DATA = {
     },
     {
       company: "Wentworth Institute of Technology",
+      logo: "/assets/wentworth-logo.jpg",
       role: "Computer Science Tutor",
       period: "September 2024 - December 2024",
       location: "Boston, Massachusetts (USA)",
@@ -283,6 +287,20 @@ function Hero() {
 
 // ─── EXPERIENCE ──────────────────────────────────────────────────────────────
 
+function CompanyLogo({ company, logo }) {
+  return (
+    <div className="shrink-0 w-12 h-12 rounded-lg bg-white flex items-center justify-center overflow-hidden p-1.5">
+      {logo ? (
+        <img src={logo} alt={`${company} logo`} className="max-w-full max-h-full object-contain" />
+      ) : (
+        <span className="font-mono font-bold text-zinc-900 text-sm">
+          {company.slice(0, 2).toUpperCase()}
+        </span>
+      )}
+    </div>
+  );
+}
+
 function Experience() {
   return (
     <Section id="experience" label="Experience">
@@ -293,14 +311,19 @@ function Experience() {
             className="relative pl-6 border-l-2 border-zinc-800 hover:border-amber-400 transition-colors group"
           >
             <div className="absolute -left-[5px] top-1 w-2 h-2 rounded-full bg-zinc-700 group-hover:bg-amber-400 transition-colors" />
-            <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1">
-              <h3 className="text-white font-bold text-xl">{job.role}</h3>
-              <span className="font-mono text-xs text-zinc-500">{job.period}</span>
-            </div>
-            <div className="flex items-center gap-2 mb-3">
-              <span className="text-amber-400 font-mono text-sm font-bold">{job.company}</span>
-              <span className="text-zinc-600 text-xs">·</span>
-              <span className="text-zinc-500 text-sm">{job.location}</span>
+            <div className="flex items-start gap-4 mb-3">
+              <CompanyLogo company={job.company} logo={job.logo} />
+              <div className="flex-1 min-w-0">
+                <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+                  <h3 className="text-white font-bold text-xl">{job.role}</h3>
+                  <span className="font-mono text-xs text-zinc-500">{job.period}</span>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-amber-400 font-mono text-sm font-bold">{job.company}</span>
+                  <span className="text-zinc-600 text-xs">·</span>
+                  <span className="text-zinc-500 text-sm">{job.location}</span>
+                </div>
+              </div>
             </div>
             <ul className="space-y-1 mb-4">
               {job.bullets.map((b, j) => (
