@@ -229,17 +229,6 @@ function Hero() {
       className="relative isolate min-h-screen flex flex-col justify-center px-6 scroll-mt-20"
     >
       <div className="max-w-5xl mx-auto w-full pt-24">
-        {/* Decorative grid */}
-        <div className="absolute inset-0 -z-10 opacity-[0.14]"
-          style={{
-            backgroundImage:
-              "linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #345C32 1px, transparent 1px)",
-            backgroundSize: "60px 60px",
-            maskImage: "radial-gradient(ellipse 60% 60% at 40% 50%, #000 30%, transparent 100%)",
-            WebkitMaskImage: "radial-gradient(ellipse 60% 60% at 40% 50%, #000 30%, transparent 100%)",
-          }}
-        />
-
         <p className="font-mono text-forest text-md mb-4 tracking-widest">
           Hi, my name is
         </p>
