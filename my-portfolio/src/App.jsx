@@ -16,7 +16,7 @@ const DATA = {
     fr: resumeFr,
   },
   about:
-    "I'm a software developer passionate about technology, sports, and video games. Currently seeking job opportunities in Canada",
+    "I'm a software developer passionate about technology, sports, and video games.",
 
   education: [
     {
