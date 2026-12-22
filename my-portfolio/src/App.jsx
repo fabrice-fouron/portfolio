@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import resumeEn from "./assets/resume/FABRICE_RESUME_EN.pdf";
 import resumeFr from "./assets/resume/FABRICE_RESUME_FR.pdf";
+import Hobbies from "./components/Hobbies.jsx";
 
 // ─── DATA ────────────────────────────────────────────────────────────────────
 
@@ -28,6 +29,15 @@ const DATA = {
   ],
 
   experience: [
+    {
+      company: "Nayak Productions",
+      logo: "/assets/nayak-productions.svg",
+      role: "IT Developer",
+      period: "September 2025 - Now",
+      location: "",
+      stack: [],
+      bullets: ["Maintaining the company website"],
+    },
     {
       company: "HOPES",
       logo: "/assets/HOPES_Logo.png",
@@ -208,7 +218,6 @@ function Section({ id, label, children }) {
     <section id={id} className="py-24 scroll-mt-20">
       <div className="max-w-5xl mx-auto px-6">
         <div className="flex items-center gap-4 mb-12">
-          <span className="font-mono text-olive text-sm font-bold">##</span>
           <h2 className="font-mono text-2xl font-bold text-ink-deep uppercase tracking-widest">
             {label}
           </h2>
@@ -221,6 +230,8 @@ function Section({ id, label, children }) {
 }
 
 // ─── HERO ────────────────────────────────────────────────────────────────────
+
+const HOBBIES_HASH = "#/about-me";
 
 function Hero() {
   return (
@@ -244,33 +255,52 @@ function Hero() {
 
         {/* CTA row */}
         <div className="flex flex-wrap gap-4 items-center">
+          <LinksBubble />
           <a
-            href={DATA.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 px-5 py-3 bg-forest text-page font-bold text-sm rounded hover:bg-ink-deep transition-colors"
+            href={HOBBIES_HASH}
+            className="flex items-center gap-2 px-5 py-3 bg-forest text-page font-bold text-sm rounded-full hover:bg-ink-deep transition-colors"
           >
-            <IconLinkedIn /> LinkedIn
-          </a>
-          <a
-            href={DATA.resume.en}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 px-5 py-3 border border-forest/50 text-forest font-mono text-sm rounded hover:border-forest hover:bg-mint/50 transition-colors"
-          >
-            <IconDocument /> Resume (EN)
-          </a>
-          <a
-            href={DATA.resume.fr}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 px-5 py-3 border border-forest/50 text-forest font-mono text-sm rounded hover:border-forest hover:bg-mint/50 transition-colors"
-          >
-            <IconDocument /> CV (FR)
+            Learn more about me
           </a>
         </div>
       </div>
     </section>
+  );
+}
+
+// Round button that expands on hover, keyboard focus or tap to show the links.
+function LinksBubble() {
+  const [open, setOpen] = useState(false);
+  const linkClass =
+    "flex items-center gap-1.5 px-2 sm:px-3 py-2 [&>svg]:hidden sm:[&>svg]:block rounded-full font-mono text-xs sm:text-sm text-forest whitespace-nowrap hover:bg-mint transition-colors";
+
+  return (
+    <div className="group flex items-center h-12 rounded-full border border-forest/50 bg-mint/40 hover:border-forest transition-colors">
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        aria-label="Show LinkedIn and resume links"
+        className="shrink-0 w-[46px] h-[46px] rounded-full flex items-center justify-center text-forest font-mono font-bold cursor-pointer"
+      >
+        FF
+      </button>
+      <div
+        className={`flex items-center overflow-hidden transition-all duration-300 group-hover:max-w-md group-hover:opacity-100 group-hover:pr-2 group-focus-within:max-w-md group-focus-within:opacity-100 group-focus-within:pr-2 ${
+          open ? "max-w-md opacity-100 pr-2" : "max-w-0 opacity-0"
+        }`}
+      >
+        <a href={DATA.linkedin} target="_blank" rel="noopener noreferrer" className={linkClass}>
+          <IconLinkedIn /> LinkedIn
+        </a>
+        <a href={DATA.resume.en} target="_blank" rel="noopener noreferrer" className={linkClass}>
+          <IconDocument /> Resume (EN)
+        </a>
+        <a href={DATA.resume.fr} target="_blank" rel="noopener noreferrer" className={linkClass}>
+          <IconDocument /> CV (FR)
+        </a>
+      </div>
+    </div>
   );
 }
 
@@ -309,8 +339,12 @@ function Experience() {
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="text-forest font-mono text-sm font-bold">{job.company}</span>
-                  <span className="text-ink-muted text-xs">·</span>
-                  <span className="text-ink-soft text-sm">{job.location}</span>
+                  {job.location && (
+                    <>
+                      <span className="text-ink-muted text-xs">·</span>
+                      <span className="text-ink-soft text-sm">{job.location}</span>
+                    </>
+                  )}
                 </div>
               </div>
             </div>
@@ -448,8 +482,23 @@ function Footer() {
 
 export default function App() {
   const [activeSection, setActiveSection] = useState("about");
+  const [hash, setHash] = useState(window.location.hash);
+  const onHobbies = hash === HOBBIES_HASH;
 
   useEffect(() => {
+    const onHashChange = () => setHash(window.location.hash);
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, []);
+
+  // Start the hobbies page at the top; restore the section when coming back.
+  useEffect(() => {
+    if (onHobbies) window.scrollTo(0, 0);
+    else document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
+  }, [onHobbies]);
+
+  useEffect(() => {
+    if (onHobbies) return;
     const sections = document.querySelectorAll("section[id]");
     const observer = new IntersectionObserver(
       (entries) => {
@@ -461,7 +510,16 @@ export default function App() {
     );
     sections.forEach((s) => observer.observe(s));
     return () => observer.disconnect();
-  }, []);
+  }, [onHobbies]);
+
+  if (onHobbies) {
+    return (
+      <div className="bg-page text-ink-deep min-h-screen w-full selection:bg-mint selection:text-ink-deep">
+        <Hobbies />
+        <Footer />
+      </div>
+    );
+  }
 
   return (
     <div className="bg-page text-ink-deep min-h-screen selection:bg-mint selection:text-ink-deep md:pl-24 lg:pr-48 max-w-[90rem] mx-auto">

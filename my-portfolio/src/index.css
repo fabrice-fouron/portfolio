@@ -47,3 +47,7 @@ body {
   line-height: 1.1;
 } */
 
+
+#root {
+  width: 100%;
+}
