@@ -13,7 +13,7 @@ const HOBBIES = [
   },
   {
     title: "Technology",
-    image: null,
+    image: "/assets/technology-web.jpg",
     description: "I enjoy programming and discovering new technologies, and I recently started building with AI more often.",
   },
   {
