@@ -239,29 +239,36 @@ function Hero() {
       id="about"
       className="relative isolate min-h-screen flex flex-col justify-center px-6 scroll-mt-20"
     >
-      <div className="max-w-5xl mx-auto w-full pt-24">
-        <p className="font-mono text-forest text-md mb-4 tracking-widest">
-          Hi, my name is
-        </p>
-        <h1 className="text-6xl md:text-8xl font-black text-ink-deep leading-none tracking-tight mb-4">
-          {DATA.name}
-        </h1>
-        <h2 className="text-3xl md:text-5xl font-black text-ink-soft leading-none mb-8">
-          {DATA.title}
-        </h2>
-        <p className="text-ink-soft max-w-xl leading-relaxed mb-12 text-lg">
-          {DATA.about}
-        </p>
+      <div className="max-w-5xl mx-auto w-full pt-24 flex flex-col lg:flex-row-reverse lg:items-center gap-10">
+        <img
+          src="/assets/profile-picture-web.jpg"
+          alt={DATA.name}
+          className="shrink-0 w-48 sm:w-64 xl:w-80 h-auto rounded-lg border-2 border-olive"
+        />
+        <div className="lg:flex-1">
+          <p className="font-mono text-forest text-md mb-4 tracking-widest">
+            Hi, my name is
+          </p>
+          <h1 className="text-6xl md:text-8xl font-black text-ink-deep leading-none tracking-tight mb-4">
+            {DATA.name}
+          </h1>
+          <h2 className="text-3xl md:text-5xl font-black text-ink-soft leading-none mb-8">
+            {DATA.title}
+          </h2>
+          <p className="text-ink-soft max-w-xl leading-relaxed mb-12 text-lg">
+            {DATA.about}
+          </p>
 
-        {/* CTA row */}
-        <div className="flex flex-wrap gap-4 items-center">
-          <LinksBubble />
-          <a
-            href={HOBBIES_HASH}
-            className="flex items-center gap-2 px-5 py-3 bg-forest text-page font-bold text-sm rounded-full hover:bg-ink-deep transition-colors"
-          >
-            Learn more about me
-          </a>
+          {/* CTA row */}
+          <div className="flex flex-wrap gap-4 items-center">
+            <LinksBubble />
+            <a
+              href={HOBBIES_HASH}
+              className="flex items-center gap-2 px-5 py-3 bg-forest text-page font-bold text-sm rounded-full hover:bg-ink-deep transition-colors"
+            >
+              Learn more about me
+            </a>
+          </div>
         </div>
       </div>
     </section>
